@@ -7,7 +7,7 @@ A BepInEx 5 plugin for Nuclear Option 0.35.3 that jettisons empty external store
 - **Automatic empty-store jettison.** After the last round of an external store is gone, the rack is jettisoned after a short delay (default 1 s): the plug replaces the rack, the rack's renderers/colliders are hidden, and exactly the mount's `emptyMass`, `emptyDrag` and `emptyRCS` are removed from the airframe. Because the game derives radar signature and handling from `Unit.RCS`, mass and `AeroPart.dragArea`, removing those values returns the matching amount of radar cross section and maneuverability. `AircraftInfo.maneuverability` is a static encyclopedia value and is never modified.
 - **Rearm restore.** When a rearmed station gets rounds again, the rack's empty values and visuals are restored; the mount prefab is kept alive while jettisoned so rearming works normally.
 - **Rack replacement cost.** The stock rearm charges only missing rounds (`Rearmer.ProcessRearmRequest`), never the mount's `emptyCost`. With `[Rearm] ChargeJettisonedStores` (default on) the mount's `emptyCost` is charged again for every jettisoned rack being replaced, so dropping racks—especially an empty gun pod—costs more to rearm. Scale with `[Rearm] JettisonedStoreCostScale` (default `1`).
-- **Emergency "Jettison A2G" radial action.** A synthetic entry in the main radial menu zeroes every eligible external air-to-ground station (bombs, glide bombs, anti-ship/anti-surface and anti-radar stores) and jettisons the empty racks.
+- **Emergency "Jettison A2G" radial action.** A synthetic entry in the main radial menu zeroes every eligible external air-to-ground station (bombs, glide bombs, anti-ship/anti-surface and anti-radar stores) and jettisons the empty racks. It is toggled per client by `[EmergencyJettison] Enabled` and is only offered while the aircraft actually has eligible external A2G stores with rounds; the wheel re-evaluates both on every menu open.
   - **Cost:** zeroing makes the station's missing rounds equal its full load, so the next rearm charges `FullAmmo * costPerRound` for every discarded live round, plus the mount `emptyCost` rack fee per jettisoned rack. The player therefore pays full price for the racks and all munition. (The mission `MunitionCost` tracker only counts rounds actually fired, so discarded rounds are not added to the mission stats, but they are paid for at rearm.)
 - **Cosmetic debris.** Jettisoned stores spawn a client-side, collision-free falling copy of their meshes on the ignore-collisions layer. It carries no game components and cannot affect damage, ammo or network state; disable it under `[Visuals]` if unwanted.
 
@@ -26,7 +26,7 @@ A BepInEx 5 plugin for Nuclear Option 0.35.3 that jettisons empty external store
 | AutoJettison | DelaySeconds | `1` | Seconds empty before jettisoning |
 | AutoJettison | EmptyGuns | `false` | Also jettison empty external gun pods on your aircraft (per-client; server mirrors and re-charges) |
 | AutoJettison | IncludeInternalBays | `false` | Treat internal bay mounts as jettisonable |
-| EmergencyJettison | Enabled | `true` | Offer the radial-menu `Jettison A2G` action |
+| EmergencyJettison | Enabled | `true` | Offer the radial-menu `Jettison A2G` action (per-client; the wheel refreshes on the next open) |
 | Visuals | Debris | `true` | Spawn cosmetic falling copies |
 | Visuals | DebrisLifetimeSeconds | `12` | Lifetime of a falling copy |
 | Rearm | ChargeJettisonedStores | `true` | Re-charge the mount `emptyCost` for jettisoned racks on rearm |

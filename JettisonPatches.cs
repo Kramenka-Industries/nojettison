@@ -25,6 +25,8 @@ namespace NoJettison
                 postfix: nameof(AfterProcessRearmRequest));
             Patch(harmony, AccessTools.Method(typeof(RadialMenuMain), "SetupMain"),
                 prefix: nameof(BeforeRadialSetupMain));
+            Patch(harmony, AccessTools.Method(typeof(RadialMenuMain), "OpenMenu"),
+                postfix: nameof(AfterRadialOpenMenu));
             Patch(harmony, AccessTools.Method(typeof(RadialMenuAction), "AllowedOnAircraft"),
                 prefix: nameof(BeforeAllowedOnAircraft));
             Patch(harmony, AccessTools.Method(typeof(RadialMenuAction), "TriggerAction"),
@@ -86,6 +88,13 @@ namespace NoJettison
         private static void BeforeRadialSetupMain(RadialMenuMain __instance)
         {
             EmergencyRadialAction.Inject(__instance);
+            EmergencyRadialAction.NoteAvailability(__instance);
+        }
+
+        /// <summary>Rebuilds the wheel when the action's availability changed since the last build.</summary>
+        private static void AfterRadialOpenMenu(RadialMenuMain __instance)
+        {
+            EmergencyRadialAction.RefreshIfChanged(__instance);
         }
 
         /// <summary>Gates the synthetic action on the aircraft having eligible external A2G stores.</summary>

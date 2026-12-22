@@ -26,7 +26,7 @@ A BepInEx 5 plugin for Nuclear Option 0.35.3 that jettisons empty external store
 | AutoJettison | DelaySeconds | `1` | Seconds empty before jettisoning |
 | AutoJettison | EmptyGuns | `false` | Also jettison empty external gun pods on your aircraft (per-client; server mirrors and re-charges) |
 | AutoJettison | IncludeInternalBays | `false` | Treat internal bay mounts as jettisonable |
-| EmergencyJettison | Enabled | `true` | Offer the radial-menu `Jettison A2G` action (per-client; the wheel refreshes on the next open) |
+| EmergencyJettison | Enabled | `false` | Offer the radial-menu `Jettison A2G` action (per-client; the wheel refreshes on the next open) |
 | Visuals | Debris | `true` | Spawn cosmetic falling copies |
 | Visuals | DebrisLifetimeSeconds | `12` | Lifetime of a falling copy |
 | Rearm | ChargeJettisonedStores | `true` | Re-charge the mount `emptyCost` for jettisoned racks on rearm |

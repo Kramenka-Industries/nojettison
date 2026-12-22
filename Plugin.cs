@@ -65,7 +65,7 @@ namespace NoJettison
                 "Also auto-jettison empty external gun pods on the aircraft you fly. Per-client setting; the server mirrors the decision and charges the gun's rack replacement on rearm.");
             IncludeInternalBays = Config.Bind("AutoJettison", "IncludeInternalBays", false,
                 "Also treat internal bay mounts (bay doors or missileBay) as jettisonable. Off keeps stores external only.");
-            EmergencyEnabled = Config.Bind("EmergencyJettison", "Enabled", true,
+            EmergencyEnabled = Config.Bind("EmergencyJettison", "Enabled", false,
                 "Offer the 'Jettison A2G' action in the aircraft radial menu.");
             DebrisEnabled = Config.Bind("Visuals", "Debris", true,
                 "Spawn a client-side cosmetic falling copy of jettisoned store meshes. Purely visual.");
